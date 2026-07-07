@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  canitas — hub pessoal de Alexandre Canavarro
+  Ficheiro único e autossuficiente (HTML + CSS + JS inline).
+  Para editar:
+    • Cores / tema  -> ver bloco :root e [data-tema="escuro"] no <style>
+    • Conteúdos     -> ver o array "CONTEUDOS" no <script>
+    • Tarefas       -> ver o array "TAREFAS" no <script>
+    • KPIs e dados  -> ver os objetos de dados dos gráficos
+                        ("dadosLinha", "dadosBarras")
+  Nenhuma ferramenta de build é necessária: basta abrir no browser.
+  Pronto para publicar no GitHub Pages / Netlify / Vercel.
+  ============================================================
+-->
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>canitas — o meu hub pessoal</title>
+  <meta name="description" content="canitas: hub pessoal de Alexandre Canavarro para organizar conteúdos e dashboards." />
+
+  <!-- Chart.js via CDN (cdnjs). Se não houver internet, aparece um aviso em vez do gráfico. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <style>
+    /* ====== 1. VARIÁVEIS DE TEMA (edita aqui as cores) ====== */
+    :root {
+      --cor-fundo: #f5f6fb;
+      --cor-superficie: #ffffff;
+      --cor-superficie-2: #f0f1f8;
+      --cor-texto: #1c1e2e;
+      --cor-texto-suave: #63677e;
+      --cor-borda: #e4e6f0;
+      --cor-primaria: #6c5ce7;      /* roxo da marca */
+      --cor-primaria-suave: #eceafd;
+      --cor-secundaria: #00b894;    /* verde */
+      --cor-aviso: #fdcb6e;
+      --cor-perigo: #e17055;
+      --sombra: 0 4px 20px rgba(28, 30, 46, .06);
+      --raio: 16px;
+    }
+
+    /* Tema escuro — ativado com o botão de lua/sol */
+    [data-tema="escuro"] {
+      --cor-fundo: #14151f;
+      --cor-superficie: #1e2030;
+      --cor-superficie-2: #262940;
+      --cor-texto: #eef0fb;
+      --cor-texto-suave: #9a9db8;
+      --cor-borda: #2f3350;
+      --cor-primaria: #8b7cf6;
+      --cor-primaria-suave: #2a2748;
+      --sombra: 0 4px 24px rgba(0, 0, 0, .35);
+    }
+
+    /* ====== 2. BASE ====== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s ease, color .3s ease;
+    }
+    a { color: var(--cor-primaria); text-decoration: none; }
+    h1, h2, h3 { line-height: 1.25; }
+
+    /* ====== 3. CABEÇALHO / LOGO ====== */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      padding: 14px 24px;
+      background: color-mix(in srgb, var(--cor-superficie) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cor-borda);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.5rem; letter-spacing: -.5px; }
+    .logo .marca { color: var(--cor-primaria); }
+    .logo .ponto { color: var(--cor-secundaria); }
+    .logo-icone {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+      display: grid; place-items: center; color: #fff; font-weight: 800;
+      box-shadow: var(--sombra);
+    }
+    .cabecalho-dir { display: flex; align-items: center; gap: 14px; }
+    .cabecalho-dir .data { color: var(--cor-texto-suave); font-size: .9rem; }
+    .btn-tema {
+      cursor: pointer; border: 1px solid var(--cor-borda); background: var(--cor-superficie);
+      color: var(--cor-texto); width: 40px; height: 40px; border-radius: 12px; font-size: 1.1rem;
+      display: grid; place-items: center; transition: transform .15s ease, background .2s ease;
+    }
+    .btn-tema:hover { transform: translateY(-2px); background: var(--cor-superficie-2); }
+
+    /* ====== 4. NAVEGAÇÃO POR SEPARADORES ====== */
+    nav.tabs {
+      display: flex; gap: 6px; padding: 10px 24px 0; flex-wrap: wrap;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .tab-btn {
+      cursor: pointer; border: none; background: transparent; color: var(--cor-texto-suave);
+      font-size: .96rem; font-weight: 600; padding: 12px 18px; border-radius: 12px 12px 0 0;
+      display: flex; align-items: center; gap: 8px; transition: all .2s ease; white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--cor-texto); background: var(--cor-superficie-2); }
+    .tab-btn.ativo { color: var(--cor-primaria); background: var(--cor-superficie); box-shadow: var(--sombra); }
+
+    /* ====== 5. LAYOUT DE CONTEÚDO ====== */
+    main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .painel { display: none; animation: aparecer .35s ease; }
+    .painel.ativo { display: block; }
+    @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .secao-titulo { font-size: 1.35rem; margin-bottom: 4px; }
+    .secao-sub { color: var(--cor-texto-suave); margin-bottom: 20px; }
+
+    /* Grelhas reutilizáveis */
+    .grelha { display: grid; gap: 18px; }
+    .grelha.kpis { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .grelha.cartoes { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .grelha.duas { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+    /* Cartão base */
+    .cartao {
+      background: var(--cor-superficie); border: 1px solid var(--cor-borda);
+      border-radius: var(--raio); padding: 20px; box-shadow: var(--sombra);
+    }
+    .cartao h3 { font-size: 1.02rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+
+    /* ====== 6. CARTÕES DE KPI ====== */
+    .kpi { position: relative; overflow: hidden; }
+    .kpi .rotulo { color: var(--cor-texto-suave); font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+    .kpi .valor { font-size: 2rem; font-weight: 800; margin: 6px 0 2px; letter-spacing: -1px; }
+    .kpi .variacao { font-size: .85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .variacao.sobe { color: var(--cor-secundaria); }
+    .variacao.desce { color: var(--cor-perigo); }
+    .kpi .icone-kpi {
+      position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.2rem; background: var(--cor-primaria-suave); color: var(--cor-primaria);
+    }
+
+    /* ====== 7. LISTA DE TAREFAS ====== */
+    .todo-lista { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .todo-item {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      background: var(--cor-superficie-2); border-radius: 12px; transition: opacity .2s ease;
+    }
+    .todo-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--cor-primaria); cursor: pointer; }
+    .todo-item span { flex: 1; }
+    .todo-item.feito span { text-decoration: line-through; color: var(--cor-texto-suave); }
+    .todo-item .apagar { cursor: pointer; border: none; background: transparent; color: var(--cor-texto-suave); font-size: 1.1rem; padding: 2px 6px; border-radius: 8px; }
+    .todo-item .apagar:hover { color: var(--cor-perigo); background: var(--cor-superficie); }
+    .todo-form { display: flex; gap: 8px; margin-top: 12px; }
+
+    /* Campos de texto */
+    input[type="text"], textarea {
+      width: 100%; font: inherit; color: var(--cor-texto);
+      background: var(--cor-superficie-2); border: 1px solid var(--cor-borda);
+      border-radius: 10px; padding: 10px 12px; resize: vertical;
+    }
+    input[type="text"]:focus, textarea:focus { outline: 2px solid var(--cor-primaria); border-color: transparent; }
+    .btn {
+      cursor: pointer; border: none; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 700;
+      background: var(--cor-primaria); color: #fff; transition: transform .15s ease, opacity .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: .92; }
+    .btn.secundario { background: var(--cor-superficie-2); color: var(--cor-texto); border: 1px solid var(--cor-borda); }
+
+    /* Notas */
+    textarea.notas { min-height: 150px; }
+    .nota-guardada { font-size: .82rem; color: var(--cor-secundaria); margin-top: 8px; height: 1em; }
+
+    /* ====== 8. CARTÕES DE CONTEÚDO ====== */
+    .conteudo-card { display: flex; flex-direction: column; gap: 8px; }
+    .conteudo-card .etiqueta {
+      align-self: flex-start; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+      padding: 3px 10px; border-radius: 999px; background: var(--cor-primaria-suave); color: var(--cor-primaria);
+    }
+    .conteudo-card h4 { font-size: 1.05rem; }
+    .conteudo-card p { color: var(--cor-texto-suave); font-size: .9rem; }
+    .conteudo-card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; font-size: .8rem; color: var(--cor-texto-suave); }
+    .estado-ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .estado-publicado { background: var(--cor-secundaria); }
+    .estado-rascunho { background: var(--cor-aviso); }
+    .estado-ideia { background: var(--cor-texto-suave); }
+
+    /* Barra de ações dos conteúdos */
+    .conteudo-topo { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      cursor: pointer; border: 1px solid var(--cor-borda); background: var(--cor-superficie);
+      color: var(--cor-texto-suave); border-radius: 999px; padding: 6px 14px; font-size: .85rem; font-weight: 600;
+    }
+    .chip.ativo { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+
+    /* Gráfico — moldura de altura fixa */
+    .grafico-caixa { position: relative; height: 240px; }
+
+    /* Boas-vindas (Início) */
+    .hero {
+      background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+      color: #fff; border-radius: var(--raio); padding: 32px; margin-bottom: 20px; box-shadow: var(--sombra);
+    }
+    .hero h2 { font-size: 1.8rem; margin-bottom: 6px; }
+    .hero p { opacity: .92; max-width: 620px; }
+    .atalhos { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .atalho {
+      cursor: pointer; background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.28);
+      border-radius: 12px; padding: 10px 16px; font-weight: 600; backdrop-filter: blur(4px); transition: background .2s ease;
+    }
+    .atalho:hover { background: rgba(255,255,255,.28); }
+
+    footer { text-align: center; color: var(--cor-texto-suave); font-size: .85rem; padding: 30px 24px 40px; }
+
+    /* Responsivo */
+    @media (max-width: 600px) {
+      .logo { font-size: 1.25rem; }
+      .cabecalho-dir .data { display: none; }
+      main { padding: 16px; }
+      .hero { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== CABEÇALHO ====== -->
+  <header>
+    <div class="logo">
+      <span class="logo-icone">c</span>
+      <span><span class="marca">canitas</span><span class="ponto">.</span></span>
+    </div>
+    <div class="cabecalho-dir">
+      <span class="data" id="data-hoje"></span>
+      <button class="btn-tema" id="btn-tema" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
+    </div>
+  </header>
+
+  <!-- ====== SEPARADORES ====== -->
+  <nav class="tabs" id="tabs">
+    <button class="tab-btn ativo" data-alvo="inicio">🏠 Início</button>
+    <button class="tab-btn" data-alvo="conteudos">📚 Conteúdos</button>
+    <button class="tab-btn" data-alvo="pessoal">🌱 Dashboard Pessoal</button>
+    <button class="tab-btn" data-alvo="profissional">💼 Dashboard Profissional</button>
+  </nav>
+
+  <main>
+
+    <!-- ============================================================
+         PAINEL: INÍCIO
+    ============================================================ -->
+    <section class="painel ativo" id="inicio">
+      <div class="hero">
+        <h2>Olá, Alexandre 👋</h2>
+        <p>Bem-vindo ao <strong>canitas</strong> — o teu espaço para criar e organizar conteúdos e acompanhar os teus painéis pessoais e profissionais, tudo num só sítio.</p>
+        <div class="atalhos">
+          <button class="atalho" data-ir="conteudos">➕ Novo conteúdo</button>
+          <button class="atalho" data-ir="pessoal">🌱 Ver painel pessoal</button>
+          <button class="atalho" data-ir="profissional">💼 Ver painel profissional</button>
+        </div>
+      </div>
+
+      <!-- Resumo rápido -->
+      <div class="grelha kpis" style="margin-bottom:20px;">
+        <div class="cartao kpi">
+          <div class="icone-kpi">📚</div>
+          <div class="rotulo">Conteúdos</div>
+          <div class="valor" id="resumo-conteudos">0</div>
+          <span class="variacao sobe">▲ 3 este mês</span>
+        </div>
+        <div class="cartao kpi">
+          <div class="icone-kpi">✅</div>
+          <div class="rotulo">Tarefas por fazer</div>
+          <div class="valor" id="resumo-tarefas">0</div>
+          <span class="variacao desce">▼ 2 vs. semana passada</span>
+        </div>
+        <div class="cartao kpi">
+          <div class="icone-kpi">🔥</div>
+          <div class="rotulo">Sequência</div>
+          <div class="valor">12 dias</div>
+          <span class="variacao sobe">▲ recorde pessoal</span>
+        </div>
+        <div class="cartao kpi">
+          <div class="icone-kpi">⭐</div>
+          <div class="rotulo">Foco da semana</div>
+          <div class="valor" style="font-size:1.15rem;line-height:1.3;">Publicar 2 artigos</div>
+        </div>
+      </div>
+
+      <div class="grelha duas">
+        <div class="cartao">
+          <h3>🗓️ Próximos passos</h3>
+          <ul class="todo-lista">
+            <li class="todo-item"><span>Rever calendário editorial de julho</span></li>
+            <li class="todo-item"><span>Escrever newsletter #14</span></li>
+            <li class="todo-item"><span>Atualizar portefólio com projeto novo</span></li>
+          </ul>
+        </div>
+        <div class="cartao">
+          <h3>💡 Sobre este hub</h3>
+          <p style="color:var(--cor-texto-suave)">
+            Este é um ficheiro único (<code>index.html</code>) que podes editar à vontade.
+            Muda cores, adiciona conteúdos, tarefas e KPIs diretamente no código — os comentários
+            em português mostram-te onde. Publica em GitHub Pages, Netlify ou Vercel arrastando o ficheiro.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAINEL: CONTEÚDOS
+    ============================================================ -->
+    <section class="painel" id="conteudos">
+      <h2 class="secao-titulo">Conteúdos</h2>
+      <p class="secao-sub">Cria e organiza tudo o que produzes: artigos, vídeos, ideias e projetos.</p>
+
+      <div class="conteudo-topo">
+        <div class="filtros" id="filtros-conteudo">
+          <button class="chip ativo" data-filtro="todos">Todos</button>
+          <button class="chip" data-filtro="Artigo">Artigos</button>
+          <button class="chip" data-filtro="Vídeo">Vídeos</button>
+          <button class="chip" data-filtro="Projeto">Projetos</button>
+          <button class="chip" data-filtro="Ideia">Ideias</button>
+        </div>
+        <button class="btn" id="btn-novo-conteudo">➕ Adicionar conteúdo</button>
+      </div>
+
+      <!-- Formulário simples para adicionar (escondido por defeito) -->
+      <div class="cartao" id="form-conteudo" style="display:none; margin-bottom:18px;">
+        <h3>Novo conteúdo</h3>
+        <div class="grelha duas">
+          <input type="text" id="nc-titulo" placeholder="Título" />
+          <input type="text" id="nc-tipo" placeholder="Tipo (Artigo, Vídeo, Projeto, Ideia)" />
+        </div>
+        <textarea id="nc-desc" placeholder="Descrição curta" style="margin-top:10px;"></textarea>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button class="btn" id="nc-guardar">Guardar</button>
+          <button class="btn secundario" id="nc-cancelar">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Os cartões são gerados por JS a partir do array CONTEUDOS -->
+      <div class="grelha cartoes" id="lista-conteudos"></div>
+    </section>
+
+    <!-- ============================================================
+         PAINEL: DASHBOARD PESSOAL
+    ============================================================ -->
+    <section class="painel" id="pessoal">
+      <h2 class="secao-titulo">Dashboard Pessoal 🌱</h2>
+      <p class="secao-sub">Hábitos, bem-estar e objetivos pessoais. Dados de exemplo — substitui pelos teus.</p>
+
+      <div class="grelha kpis" style="margin-bottom:18px;">
+        <div class="cartao kpi"><div class="icone-kpi">🏃</div><div class="rotulo">Passos (hoje)</div><div class="valor">8 240</div><span class="variacao sobe">▲ 12% vs. média</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">💧</div><div class="rotulo">Água</div><div class="valor">1,8 L</div><span class="variacao desce">▼ meta 2,5 L</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">😴</div><div class="rotulo">Sono (média)</div><div class="valor">7,1 h</div><span class="variacao sobe">▲ 0,4 h</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">📖</div><div class="rotulo">Leitura</div><div class="valor">42 pág.</div><span class="variacao sobe">▲ 5 dias seguidos</span></div>
+      </div>
+
+      <div class="grelha duas" style="margin-bottom:18px;">
+        <div class="cartao">
+          <h3>📈 Hábitos ao longo da semana</h3>
+          <div class="grafico-caixa"><canvas id="grafico-pessoal-linha"></canvas></div>
+        </div>
+        <div class="cartao">
+          <h3>⚖️ Distribuição do tempo (dia típico)</h3>
+          <div class="grafico-caixa"><canvas id="grafico-pessoal-donut"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grelha duas">
+        <!-- Lista de tarefas pessoais -->
+        <div class="cartao">
+          <h3>✅ Tarefas pessoais</h3>
+          <ul class="todo-lista" id="todo-pessoal"></ul>
+          <form class="todo-form" data-lista="pessoal">
+            <input type="text" placeholder="Nova tarefa pessoal..." />
+            <button class="btn" type="submit">Adicionar</button>
+          </form>
+        </div>
+        <!-- Notas pessoais -->
+        <div class="cartao">
+          <h3>📝 Notas rápidas</h3>
+          <textarea class="notas" data-nota="pessoal" placeholder="Escreve aqui os teus pensamentos, metas ou lembretes..."></textarea>
+          <div class="nota-guardada" data-guardada="pessoal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAINEL: DASHBOARD PROFISSIONAL
+    ============================================================ -->
+    <section class="painel" id="profissional">
+      <h2 class="secao-titulo">Dashboard Profissional 💼</h2>
+      <p class="secao-sub">Projetos, produtividade e resultados. Dados de exemplo — substitui pelos teus.</p>
+
+      <div class="grelha kpis" style="margin-bottom:18px;">
+        <div class="cartao kpi"><div class="icone-kpi">💰</div><div class="rotulo">Receita (mês)</div><div class="valor">4 850 €</div><span class="variacao sobe">▲ 18%</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">📊</div><div class="rotulo">Projetos ativos</div><div class="valor">6</div><span class="variacao sobe">▲ 2 novos</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">⏱️</div><div class="rotulo">Horas faturáveis</div><div class="valor">128 h</div><span class="variacao desce">▼ 6% vs. meta</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">😊</div><div class="rotulo">Satisfação clientes</div><div class="valor">4,7/5</div><span class="variacao sobe">▲ 0,2</span></div>
+      </div>
+
+      <div class="grelha duas" style="margin-bottom:18px;">
+        <div class="cartao">
+          <h3>💹 Receita mensal</h3>
+          <div class="grafico-caixa"><canvas id="grafico-prof-barras"></canvas></div>
+        </div>
+        <div class="cartao">
+          <h3>🧩 Estado dos projetos</h3>
+          <div class="grafico-caixa"><canvas id="grafico-prof-donut"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grelha duas">
+        <div class="cartao">
+          <h3>✅ Tarefas profissionais</h3>
+          <ul class="todo-lista" id="todo-profissional"></ul>
+          <form class="todo-form" data-lista="profissional">
+            <input type="text" placeholder="Nova tarefa profissional..." />
+            <button class="btn" type="submit">Adicionar</button>
+          </form>
+        </div>
+        <div class="cartao">
+          <h3>📝 Notas de trabalho</h3>
+          <textarea class="notas" data-nota="profissional" placeholder="Reuniões, ideias de projeto, follow-ups..."></textarea>
+          <div class="nota-guardada" data-guardada="profissional"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Feito com ♥ por Alexandre Canavarro · <strong>canitas</strong> · ficheiro único, edita à vontade.
+  </footer>
+
+  <script>
+  /* ============================================================
+     canitas — lógica da aplicação
+     Tarefas e notas são guardadas no browser (localStorage) para
+     não se perderem entre visitas.
+  ============================================================ */
+
+  /* ---------- 0. Data de hoje no cabeçalho ---------- */
+  const hoje = new Date();
+  document.getElementById('data-hoje').textContent =
+    hoje.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  /* ---------- 1. Tema claro / escuro ---------- */
+  const btnTema = document.getElementById('btn-tema');
+  function aplicarTema(t) {
+    document.documentElement.setAttribute('data-tema', t);
+    btnTema.textContent = t === 'escuro' ? '☀️' : '🌙';
+    try { localStorage.setItem('canitas-tema', t); } catch (e) {}
+  }
+  // Lê preferência guardada ou do sistema
+  let temaGuardado = null;
+  try { temaGuardado = localStorage.getItem('canitas-tema'); } catch (e) {}
+  aplicarTema(temaGuardado || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'));
+  btnTema.addEventListener('click', () => {
+    const atual = document.documentElement.getAttribute('data-tema');
+    aplicarTema(atual === 'escuro' ? 'claro' : 'escuro');
+    setTimeout(desenharGraficos, 60); // redesenha gráficos com as novas cores
+  });
+
+  /* ---------- 2. Navegação por separadores ---------- */
+  const botoes = document.querySelectorAll('.tab-btn');
+  const paineis = document.querySelectorAll('.painel');
+  function mostrarPainel(alvo) {
+    botoes.forEach(b => b.classList.toggle('ativo', b.dataset.alvo === alvo));
+    paineis.forEach(p => p.classList.toggle('ativo', p.id === alvo));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    desenharGraficos(); // os gráficos só desenham bem com o painel visível
+  }
+  botoes.forEach(b => b.addEventListener('click', () => mostrarPainel(b.dataset.alvo)));
+  // Atalhos do Início
+  document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', () => mostrarPainel(a.dataset.ir)));
+
+  /* ============================================================
+     3. CONTEÚDOS  (edita este array para adicionar os teus)
+  ============================================================ */
+  let CONTEUDOS = [
+    { titulo: 'Como organizo a minha semana', tipo: 'Artigo',  desc: 'Sistema simples de blocos de tempo e revisão semanal.', estado: 'publicado', data: '2026-06-28' },
+    { titulo: 'Setup de secretária 2026',     tipo: 'Vídeo',   desc: 'Tour pelo equipamento e apps que uso no dia a dia.',   estado: 'publicado', data: '2026-06-15' },
+    { titulo: 'App de finanças pessoais',      tipo: 'Projeto', desc: 'Protótipo para controlar despesas mensais.',           estado: 'rascunho',  data: '2026-07-02' },
+    { titulo: 'Guia de produtividade',         tipo: 'Artigo',  desc: 'Rascunho sobre foco profundo e gestão de energia.',    estado: 'rascunho',  data: '2026-07-05' },
+    { titulo: 'Newsletter mensal',             tipo: 'Ideia',   desc: 'Curadoria de links e reflexões enviada todo o mês.',   estado: 'ideia',     data: '2026-07-01' },
+    { titulo: 'Mini-curso de Notion',          tipo: 'Ideia',   desc: 'Série curta a ensinar bases de dados no Notion.',      estado: 'ideia',     data: '2026-06-20' }
+  ];
+
+  const nomesEstado = { publicado: 'Publicado', rascunho: 'Rascunho', ideia: 'Ideia' };
+  const lista = document.getElementById('lista-conteudos');
+  let filtroAtual = 'todos';
+
+  function escapar(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  function renderConteudos() {
+    const filtrados = CONTEUDOS.filter(c => filtroAtual === 'todos' || c.tipo === filtroAtual);
+    lista.innerHTML = filtrados.map(c => `
+      <div class="cartao conteudo-card">
+        <span class="etiqueta">${escapar(c.tipo)}</span>
+        <h4>${escapar(c.titulo)}</h4>
+        <p>${escapar(c.desc)}</p>
+        <div class="meta">
+          <span><span class="estado-ponto estado-${c.estado}"></span>${nomesEstado[c.estado] || c.estado}</span>
+          <span>${formatarData(c.data)}</span>
+        </div>
+      </div>
+    `).join('') || '<p style="color:var(--cor-texto-suave)">Sem conteúdos neste filtro.</p>';
+    document.getElementById('resumo-conteudos').textContent = CONTEUDOS.length;
+  }
+  function formatarData(iso) {
+    try { return new Date(iso).toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' }); }
+    catch (e) { return iso; }
+  }
+
+  // Filtros
+  document.getElementById('filtros-conteudo').addEventListener('click', e => {
+    if (!e.target.classList.contains('chip')) return;
+    document.querySelectorAll('#filtros-conteudo .chip').forEach(c => c.classList.remove('ativo'));
+    e.target.classList.add('ativo');
+    filtroAtual = e.target.dataset.filtro;
+    renderConteudos();
+  });
+
+  // Adicionar conteúdo
+  const formConteudo = document.getElementById('form-conteudo');
+  document.getElementById('btn-novo-conteudo').addEventListener('click', () => {
+    formConteudo.style.display = formConteudo.style.display === 'none' ? 'block' : 'none';
+  });
+  document.getElementById('nc-cancelar').addEventListener('click', () => formConteudo.style.display = 'none');
+  document.getElementById('nc-guardar').addEventListener('click', () => {
+    const titulo = document.getElementById('nc-titulo').value.trim();
+    const tipo = document.getElementById('nc-tipo').value.trim() || 'Ideia';
+    const desc = document.getElementById('nc-desc').value.trim();
+    if (!titulo) { alert('Dá um título ao conteúdo.'); return; }
+    CONTEUDOS.unshift({ titulo, tipo, desc, estado: 'ideia', data: new Date().toISOString().slice(0, 10) });
+    document.getElementById('nc-titulo').value = '';
+    document.getElementById('nc-tipo').value = '';
+    document.getElementById('nc-desc').value = '';
+    formConteudo.style.display = 'none';
+    renderConteudos();
+  });
+
+  /* ============================================================
+     4. TAREFAS  (listas pessoal e profissional)
+  ============================================================ */
+  const TAREFAS = {
+    pessoal: [
+      { texto: 'Marcar consulta médica', feito: false },
+      { texto: 'Passeio de 30 min',       feito: true },
+      { texto: 'Ler 20 páginas',          feito: false }
+    ],
+    profissional: [
+      { texto: 'Enviar proposta ao cliente',   feito: false },
+      { texto: 'Rever design da landing page',  feito: false },
+      { texto: 'Responder a emails pendentes',  feito: true }
+    ]
+  };
+  // Tenta recuperar do localStorage
+  try {
+    const g = JSON.parse(localStorage.getItem('canitas-tarefas'));
+    if (g && g.pessoal && g.profissional) { TAREFAS.pessoal = g.pessoal; TAREFAS.profissional = g.profissional; }
+  } catch (e) {}
+
+  function guardarTarefas() {
+    try { localStorage.setItem('canitas-tarefas', JSON.stringify(TAREFAS)); } catch (e) {}
+    atualizarResumoTarefas();
+  }
+  function atualizarResumoTarefas() {
+    const porFazer = [...TAREFAS.pessoal, ...TAREFAS.profissional].filter(t => !t.feito).length;
+    document.getElementById('resumo-tarefas').textContent = porFazer;
+  }
+  function renderTarefas(qual) {
+    const ul = document.getElementById('todo-' + qual);
+    ul.innerHTML = TAREFAS[qual].map((t, i) => `
+      <li class="todo-item ${t.feito ? 'feito' : ''}">
+        <input type="checkbox" ${t.feito ? 'checked' : ''} data-lista="${qual}" data-i="${i}" />
+        <span>${escapar(t.texto)}</span>
+        <button class="apagar" data-lista="${qual}" data-i="${i}" title="Apagar">✕</button>
+      </li>
+    `).join('') || '<li style="color:var(--cor-texto-suave)">Sem tarefas. 🎉</li>';
+  }
+  // Delegação de eventos: marcar e apagar
+  document.querySelectorAll('#todo-pessoal, #todo-profissional').forEach(ul => {
+    ul.addEventListener('click', e => {
+      const l = e.target.dataset.lista, i = e.target.dataset.i;
+      if (l == null) return;
+      if (e.target.type === 'checkbox') { TAREFAS[l][i].feito = e.target.checked; }
+      else if (e.target.classList.contains('apagar')) { TAREFAS[l].splice(i, 1); }
+      else return;
+      guardarTarefas(); renderTarefas(l);
+    });
+  });
+  // Adicionar tarefa
+  document.querySelectorAll('.todo-form').forEach(f => {
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const l = f.dataset.lista, input = f.querySelector('input');
+      const txt = input.value.trim();
+      if (!txt) return;
+      TAREFAS[l].push({ texto: txt, feito: false });
+      input.value = '';
+      guardarTarefas(); renderTarefas(l);
+    });
+  });
+
+  /* ============================================================
+     5. NOTAS  (guardadas automaticamente no browser)
+  ============================================================ */
+  document.querySelectorAll('.notas').forEach(ta => {
+    const chave = 'canitas-nota-' + ta.dataset.nota;
+    try { ta.value = localStorage.getItem(chave) || ''; } catch (e) {}
+    let temporizador;
+    ta.addEventListener('input', () => {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => {
+        try { localStorage.setItem(chave, ta.value); } catch (e) {}
+        const aviso = document.querySelector('[data-guardada="' + ta.dataset.nota + '"]');
+        aviso.textContent = '✓ Guardado';
+        setTimeout(() => aviso.textContent = '', 1500);
+      }, 400);
+    });
+  });
+
+  /* ============================================================
+     6. GRÁFICOS  (Chart.js — edita os dados aqui)
+     Se o Chart.js não carregar (sem internet), mostra um aviso.
+  ============================================================ */
+  let graficos = {}; // guarda instâncias para poder redesenhar
+
+  // Dados de exemplo — substitui pelos teus
+  const dadosLinha  = { labels: ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'], passos: [6200,7100,8300,5400,9100,10200,8240], sono: [6.5,7.2,7.8,6.1,7.0,8.1,7.1] };
+  const dadosBarras = { labels: ['Fev','Mar','Abr','Mai','Jun','Jul'], receita: [3200,3800,3600,4100,4400,4850] };
+
+  function cor(nome) { return getComputedStyle(document.documentElement).getPropertyValue(nome).trim(); }
+
+  function desenharGraficos() {
+    if (typeof Chart === 'undefined') return; // biblioteca não disponível
+    Chart.defaults.color = cor('--cor-texto-suave');
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+    const primaria = cor('--cor-primaria'), secundaria = cor('--cor-secundaria'), aviso = cor('--cor-aviso'), perigo = cor('--cor-perigo'), borda = cor('--cor-borda');
+
+    // Destroi instâncias antigas (evita duplicação ao mudar de tema/separador)
+    Object.values(graficos).forEach(g => g && g.destroy());
+    graficos = {};
+
+    const gridOpc = { grid: { color: borda }, ticks: { color: cor('--cor-texto-suave') } };
+
+    // --- Pessoal: linha (passos + sono) ---
+    const c1 = document.getElementById('grafico-pessoal-linha');
+    if (c1) graficos.c1 = new Chart(c1, {
+      type: 'line',
+      data: { labels: dadosLinha.labels, datasets: [
+        { label: 'Passos', data: dadosLinha.passos, borderColor: primaria, backgroundColor: primaria + '22', tension: .35, fill: true, yAxisID: 'y' },
+        { label: 'Sono (h)', data: dadosLinha.sono, borderColor: secundaria, backgroundColor: 'transparent', tension: .35, yAxisID: 'y1' }
+      ]},
+      options: { responsive: true, maintainAspectRatio: false,
+        scales: { y: { ...gridOpc, position: 'left' }, y1: { ...gridOpc, position: 'right', grid: { drawOnChartArea: false } }, x: gridOpc },
+        plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // --- Pessoal: donut (tempo do dia) ---
+    const c2 = document.getElementById('grafico-pessoal-donut');
+    if (c2) graficos.c2 = new Chart(c2, {
+      type: 'doughnut',
+      data: { labels: ['Trabalho','Sono','Lazer','Exercício','Outros'],
+        datasets: [{ data: [8,7,4,1,4], backgroundColor: [primaria, secundaria, aviso, perigo, borda], borderWidth: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // --- Profissional: barras (receita) ---
+    const c3 = document.getElementById('grafico-prof-barras');
+    if (c3) graficos.c3 = new Chart(c3, {
+      type: 'bar',
+      data: { labels: dadosBarras.labels, datasets: [{ label: 'Receita (€)', data: dadosBarras.receita, backgroundColor: primaria, borderRadius: 8 }] },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: gridOpc, x: gridOpc }, plugins: { legend: { display: false } } }
+    });
+
+    // --- Profissional: donut (estado dos projetos) ---
+    const c4 = document.getElementById('grafico-prof-donut');
+    if (c4) graficos.c4 = new Chart(c4, {
+      type: 'doughnut',
+      data: { labels: ['Concluídos','Em curso','Bloqueados'],
+        datasets: [{ data: [9,6,2], backgroundColor: [secundaria, primaria, perigo], borderWidth: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
+    });
+  }
+
+  // Aviso caso a biblioteca de gráficos não carregue (ex.: sem internet)
+  if (typeof Chart === 'undefined') {
+    document.querySelectorAll('.grafico-caixa').forEach(c =>
+      c.innerHTML = '<p style="color:var(--cor-texto-suave);text-align:center;padding-top:90px;">Gráfico indisponível (sem ligação ao CDN).</p>');
+  }
+
+  /* ---------- Arranque ---------- */
+  renderConteudos();
+  renderTarefas('pessoal');
+  renderTarefas('profissional');
+  atualizarResumoTarefas();
+  desenharGraficos();
+  </script>
+</body>
+</html>
