@@ -13,12 +13,12 @@
   Pronto para publicar no GitHub Pages / Netlify / Vercel.
   ============================================================
 -->
-<html lang="pt-PT">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>canitas — o meu hub pessoal</title>
-  <meta name="description" content="canitas: hub pessoal de Alexandre Canavarro para organizar conteúdos e dashboards." />
+  <title>canitas — my personal hub</title>
+  <meta name="description" content="canitas: Alexandre Canavarro's personal hub to organize content and dashboards." />
 
   <!-- Chart.js via CDN (cdnjs). Se não houver internet, aparece um aviso em vez do gráfico. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -317,16 +317,16 @@
     </div>
     <div class="cabecalho-dir">
       <span class="data" id="data-hoje"></span>
-      <button class="btn-tema" id="btn-tema" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
+      <button class="btn-tema" id="btn-tema" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
     </div>
   </header>
 
   <!-- ====== SEPARADORES ====== -->
   <nav class="tabs" id="tabs">
-    <button class="tab-btn ativo" data-alvo="inicio">🏠 Início</button>
-    <button class="tab-btn" data-alvo="conteudos">📚 Conteúdos</button>
-    <button class="tab-btn" data-alvo="pessoal">🌱 Dashboard Pessoal</button>
-    <button class="tab-btn" data-alvo="profissional">💼 Profissional / CV</button>
+    <button class="tab-btn ativo" data-alvo="inicio">🏠 Home</button>
+    <button class="tab-btn" data-alvo="conteudos">📚 Content</button>
+    <button class="tab-btn" data-alvo="pessoal">🌱 Personal Dashboard</button>
+    <button class="tab-btn" data-alvo="profissional">💼 Professional / CV</button>
   </nav>
 
   <main>
@@ -336,12 +336,12 @@
     ============================================================ -->
     <section class="painel ativo" id="inicio">
       <div class="hero">
-        <h2>Olá, Alexandre 👋</h2>
-        <p>Bem-vindo ao <strong>canitas</strong> — o teu espaço para criar e organizar conteúdos e acompanhar os teus painéis pessoais e profissionais, tudo num só sítio.</p>
+        <h2>Hi, Alexandre 👋</h2>
+        <p>Welcome to <strong>canitas</strong> — your space to create and organize content and keep track of your personal and professional dashboards, all in one place.</p>
         <div class="atalhos">
-          <button class="atalho" data-ir="conteudos">➕ Novo conteúdo</button>
-          <button class="atalho" data-ir="pessoal">🌱 Ver painel pessoal</button>
-          <button class="atalho" data-ir="profissional">💼 Ver o meu CV</button>
+          <button class="atalho" data-ir="conteudos">➕ New content</button>
+          <button class="atalho" data-ir="pessoal">🌱 View personal dashboard</button>
+          <button class="atalho" data-ir="profissional">💼 View my CV</button>
         </div>
       </div>
 
@@ -349,44 +349,44 @@
       <div class="grelha kpis" style="margin-bottom:20px;">
         <div class="cartao kpi">
           <div class="icone-kpi">📚</div>
-          <div class="rotulo">Conteúdos</div>
+          <div class="rotulo">Content</div>
           <div class="valor" id="resumo-conteudos">0</div>
-          <span class="variacao sobe">▲ 3 este mês</span>
+          <span class="variacao sobe">▲ 3 this month</span>
         </div>
         <div class="cartao kpi">
           <div class="icone-kpi">✅</div>
-          <div class="rotulo">Tarefas por fazer</div>
+          <div class="rotulo">Tasks to do</div>
           <div class="valor" id="resumo-tarefas">0</div>
-          <span class="variacao desce">▼ 2 vs. semana passada</span>
+          <span class="variacao desce">▼ 2 vs. last week</span>
         </div>
         <div class="cartao kpi">
           <div class="icone-kpi">🔥</div>
-          <div class="rotulo">Sequência</div>
-          <div class="valor">12 dias</div>
-          <span class="variacao sobe">▲ recorde pessoal</span>
+          <div class="rotulo">Streak</div>
+          <div class="valor">12 days</div>
+          <span class="variacao sobe">▲ personal best</span>
         </div>
         <div class="cartao kpi">
           <div class="icone-kpi">⭐</div>
-          <div class="rotulo">Foco da semana</div>
-          <div class="valor" style="font-size:1.15rem;line-height:1.3;">Publicar 2 artigos</div>
+          <div class="rotulo">Focus of the week</div>
+          <div class="valor" style="font-size:1.15rem;line-height:1.3;">Publish 2 articles</div>
         </div>
       </div>
 
       <div class="grelha duas">
         <div class="cartao">
-          <h3>🗓️ Próximos passos</h3>
+          <h3>🗓️ Next steps</h3>
           <ul class="todo-lista">
-            <li class="todo-item"><span>Rever calendário editorial de julho</span></li>
-            <li class="todo-item"><span>Escrever newsletter #14</span></li>
-            <li class="todo-item"><span>Atualizar portefólio com projeto novo</span></li>
+            <li class="todo-item"><span>Review July editorial calendar</span></li>
+            <li class="todo-item"><span>Write newsletter #14</span></li>
+            <li class="todo-item"><span>Update portfolio with new project</span></li>
           </ul>
         </div>
         <div class="cartao">
-          <h3>💡 Sobre este hub</h3>
+          <h3>💡 About this hub</h3>
           <p style="color:var(--cor-texto-suave)">
-            Este é um ficheiro único (<code>index.html</code>) que podes editar à vontade.
-            Muda cores, adiciona conteúdos, tarefas e KPIs diretamente no código — os comentários
-            em português mostram-te onde. Publica em GitHub Pages, Netlify ou Vercel arrastando o ficheiro.
+            This is a single file (<code>index.html</code>) that you can edit freely.
+            Change colors, add content, tasks and KPIs directly in the code — the comments
+            show you where. Publish it on GitHub Pages, Netlify or Vercel by dragging the file.
           </p>
         </div>
       </div>
@@ -396,31 +396,31 @@
          PAINEL: CONTEÚDOS
     ============================================================ -->
     <section class="painel" id="conteudos">
-      <h2 class="secao-titulo">Conteúdos</h2>
-      <p class="secao-sub">Cria e organiza tudo o que produzes: artigos, vídeos, ideias e projetos.</p>
+      <h2 class="secao-titulo">Content</h2>
+      <p class="secao-sub">Create and organize everything you produce: articles, videos, ideas and projects.</p>
 
       <div class="conteudo-topo">
         <div class="filtros" id="filtros-conteudo">
-          <button class="chip ativo" data-filtro="todos">Todos</button>
-          <button class="chip" data-filtro="Artigo">Artigos</button>
-          <button class="chip" data-filtro="Vídeo">Vídeos</button>
-          <button class="chip" data-filtro="Projeto">Projetos</button>
-          <button class="chip" data-filtro="Ideia">Ideias</button>
+          <button class="chip ativo" data-filtro="todos">All</button>
+          <button class="chip" data-filtro="Article">Articles</button>
+          <button class="chip" data-filtro="Video">Videos</button>
+          <button class="chip" data-filtro="Project">Projects</button>
+          <button class="chip" data-filtro="Idea">Ideas</button>
         </div>
-        <button class="btn" id="btn-novo-conteudo">➕ Adicionar conteúdo</button>
+        <button class="btn" id="btn-novo-conteudo">➕ Add content</button>
       </div>
 
       <!-- Formulário simples para adicionar (escondido por defeito) -->
       <div class="cartao" id="form-conteudo" style="display:none; margin-bottom:18px;">
-        <h3>Novo conteúdo</h3>
+        <h3>New content</h3>
         <div class="grelha duas">
-          <input type="text" id="nc-titulo" placeholder="Título" />
-          <input type="text" id="nc-tipo" placeholder="Tipo (Artigo, Vídeo, Projeto, Ideia)" />
+          <input type="text" id="nc-titulo" placeholder="Title" />
+          <input type="text" id="nc-tipo" placeholder="Type (Article, Video, Project, Idea)" />
         </div>
-        <textarea id="nc-desc" placeholder="Descrição curta" style="margin-top:10px;"></textarea>
+        <textarea id="nc-desc" placeholder="Short description" style="margin-top:10px;"></textarea>
         <div style="display:flex; gap:8px; margin-top:12px;">
-          <button class="btn" id="nc-guardar">Guardar</button>
-          <button class="btn secundario" id="nc-cancelar">Cancelar</button>
+          <button class="btn" id="nc-guardar">Save</button>
+          <button class="btn secundario" id="nc-cancelar">Cancel</button>
         </div>
       </div>
 
@@ -436,38 +436,38 @@
       <!-- Ecrã de bloqueio: aparece se a zona não estiver desbloqueada -->
       <div class="bloqueio" id="pessoal-bloqueio">
         <div class="cadeado">🔒</div>
-        <h2>Zona pessoal privada</h2>
-        <p>Introduz a palavra-passe para veres o teu dashboard pessoal.</p>
+        <h2>Private personal area</h2>
+        <p>Enter the password to see your personal dashboard.</p>
         <form class="bloqueio-form" id="form-desbloqueio">
-          <input type="password" id="pessoal-password" placeholder="Palavra-passe" autocomplete="current-password" />
-          <button class="btn" type="submit">Desbloquear</button>
+          <input type="password" id="pessoal-password" placeholder="Password" autocomplete="current-password" />
+          <button class="btn" type="submit">Unlock</button>
         </form>
         <div class="bloqueio-erro" id="pessoal-erro"></div>
         <div class="bloqueio-aviso">
-          ⚠️ Proteção ligeira: este é um site estático, por isso a validação acontece no browser
-          (só é guardado o hash SHA-256 da palavra-passe, nunca o texto). Não uses aqui segredos importantes.
+          ⚠️ Light protection: this is a static site, so validation happens in the browser
+          (only the SHA-256 hash of the password is stored, never the text). Don't use important secrets here.
         </div>
       </div>
 
       <!-- Conteúdo real: só é revelado após desbloqueio -->
       <div id="pessoal-conteudo" style="display:none;">
-      <h2 class="secao-titulo">Dashboard Pessoal 🌱</h2>
-      <p class="secao-sub">Hábitos, bem-estar e objetivos pessoais. Dados de exemplo — substitui pelos teus.</p>
+      <h2 class="secao-titulo">Personal Dashboard 🌱</h2>
+      <p class="secao-sub">Habits, well-being and personal goals. Sample data — replace with your own.</p>
 
       <div class="grelha kpis" style="margin-bottom:18px;">
-        <div class="cartao kpi"><div class="icone-kpi">🏃</div><div class="rotulo">Passos (hoje)</div><div class="valor">8 240</div><span class="variacao sobe">▲ 12% vs. média</span></div>
-        <div class="cartao kpi"><div class="icone-kpi">💧</div><div class="rotulo">Água</div><div class="valor">1,8 L</div><span class="variacao desce">▼ meta 2,5 L</span></div>
-        <div class="cartao kpi"><div class="icone-kpi">😴</div><div class="rotulo">Sono (média)</div><div class="valor">7,1 h</div><span class="variacao sobe">▲ 0,4 h</span></div>
-        <div class="cartao kpi"><div class="icone-kpi">📖</div><div class="rotulo">Leitura</div><div class="valor">42 pág.</div><span class="variacao sobe">▲ 5 dias seguidos</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">🏃</div><div class="rotulo">Steps (today)</div><div class="valor">8,240</div><span class="variacao sobe">▲ 12% vs. average</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">💧</div><div class="rotulo">Water</div><div class="valor">1.8 L</div><span class="variacao desce">▼ goal 2.5 L</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">😴</div><div class="rotulo">Sleep (average)</div><div class="valor">7.1 h</div><span class="variacao sobe">▲ 0.4 h</span></div>
+        <div class="cartao kpi"><div class="icone-kpi">📖</div><div class="rotulo">Reading</div><div class="valor">42 pages</div><span class="variacao sobe">▲ 5 days in a row</span></div>
       </div>
 
       <div class="grelha duas" style="margin-bottom:18px;">
         <div class="cartao">
-          <h3>📈 Hábitos ao longo da semana</h3>
+          <h3>📈 Habits over the week</h3>
           <div class="grafico-caixa"><canvas id="grafico-pessoal-linha"></canvas></div>
         </div>
         <div class="cartao">
-          <h3>⚖️ Distribuição do tempo (dia típico)</h3>
+          <h3>⚖️ Time distribution (typical day)</h3>
           <div class="grafico-caixa"><canvas id="grafico-pessoal-donut"></canvas></div>
         </div>
       </div>
@@ -475,17 +475,17 @@
       <div class="grelha duas">
         <!-- Lista de tarefas pessoais -->
         <div class="cartao">
-          <h3>✅ Tarefas pessoais</h3>
+          <h3>✅ Personal tasks</h3>
           <ul class="todo-lista" id="todo-pessoal"></ul>
           <form class="todo-form" data-lista="pessoal">
-            <input type="text" placeholder="Nova tarefa pessoal..." />
-            <button class="btn" type="submit">Adicionar</button>
+            <input type="text" placeholder="New personal task..." />
+            <button class="btn" type="submit">Add</button>
           </form>
         </div>
         <!-- Notas pessoais -->
         <div class="cartao">
-          <h3>📝 Notas rápidas</h3>
-          <textarea class="notas" data-nota="pessoal" placeholder="Escreve aqui os teus pensamentos, metas ou lembretes..."></textarea>
+          <h3>📝 Quick notes</h3>
+          <textarea class="notas" data-nota="pessoal" placeholder="Write your thoughts, goals or reminders here..."></textarea>
           <div class="nota-guardada" data-guardada="pessoal"></div>
         </div>
       </div>
@@ -500,7 +500,7 @@
       <!-- Cabeçalho do CV -->
       <div class="cv-cabecalho">
         <h2>Alexandre Canavarro</h2>
-        <div class="cv-local">📍 Lisboa, Portugal</div>
+        <div class="cv-local">📍 Lisbon, Portugal</div>
         <p class="cv-headline">Operations &amp; Quality Leader | Service Delivery · Compliance · People Management</p>
         <div class="cv-contactos">
           <a href="mailto:acanavarrob@gmail.com">✉️ acanavarrob@gmail.com</a>
@@ -511,73 +511,73 @@
 
       <!-- Resumo -->
       <div class="cartao cv-seccao">
-        <h3>👤 Resumo</h3>
+        <h3>👤 Summary</h3>
         <p class="cv-resumo">
-          Líder sénior de operações e qualidade com mais de 8 anos a gerir operações complexas
-          orientadas por KPIs em ambientes regulados e de serviço (indústria farmacêutica).
-          Experiência em liderança operacional, gestão de pessoas, coordenação com sedes
-          internacionais, criação de processos escaláveis, gestão da mudança, compliance
-          regulatória e melhoria contínua.
+          Senior operations and quality leader with over 8 years managing complex, KPI-driven
+          operations in regulated and service environments (pharmaceutical industry).
+          Experienced in operational leadership, people management, coordination with
+          international headquarters, building scalable processes, change management,
+          regulatory compliance and continuous improvement.
         </p>
       </div>
 
       <!-- Experiência -->
       <div class="cartao cv-seccao">
-        <h3>💼 Experiência</h3>
+        <h3>💼 Experience</h3>
         <div class="cv-timeline">
           <div class="cv-exp">
-            <div class="cargo">Project Manager &amp; Quality — Consultor Independente (Freelance)</div>
-            <div class="empresa">Lisboa</div>
-            <div class="periodo">04/2025 – Presente</div>
+            <div class="cargo">Project Manager &amp; Quality — Independent Consultant (Freelance)</div>
+            <div class="empresa">Lisbon</div>
+            <div class="periodo">04/2025 – Present</div>
             <div class="detalhe">
-              Apoio operacional e estratégico em logística, saúde e alimentar.
-              DHL Supply Chain (Ago–Dez 2025): transporte/armazenagem GDP, preparação para auditorias.
-              Foodiverse (Jul–Ago 2025): revisão de rotulagem/claims de segurança alimentar.
+              Operational and strategic support in logistics, healthcare and food.
+              DHL Supply Chain (Aug–Dec 2025): GDP transport/warehousing, audit preparation.
+              Foodiverse (Jul–Aug 2025): review of food safety labelling/claims.
             </div>
           </div>
           <div class="cv-exp">
             <div class="cargo">Commercial Quality Manager, Iberia</div>
-            <div class="empresa">Cooper Consumer Health — Lisboa</div>
+            <div class="empresa">Cooper Consumer Health — Lisbon</div>
             <div class="periodo">06/2024 – 12/2024</div>
             <div class="detalhe">
-              Operações de qualidade na Ibéria (PT &amp; ES), compliance GDP, alinhamento
-              qualidade ↔ objetivos comerciais, projetos de melhoria contínua e monitorização de KPIs.
+              Quality operations in Iberia (PT &amp; ES), GDP compliance, alignment of
+              quality ↔ commercial objectives, continuous improvement projects and KPI monitoring.
             </div>
           </div>
           <div class="cv-exp">
             <div class="cargo">QA Manager | GDP Responsible Person</div>
-            <div class="empresa">Takeda — Lisboa</div>
+            <div class="empresa">Takeda — Lisbon</div>
             <div class="periodo">04/2022 – 03/2024</div>
             <div class="detalhe">
-              Compliance GDP, melhoria de processos de supply chain, coordenação operacional em
-              oncologia/specialty care, ponto de escalonamento, liderança de equipas cross-funcionais e formação.
+              GDP compliance, supply chain process improvement, operational coordination in
+              oncology/specialty care, escalation point, leadership of cross-functional teams and training.
             </div>
           </div>
           <div class="cv-exp">
             <div class="cargo">QA Manager | GDP Responsible Person</div>
-            <div class="empresa">LEO Pharma (via Phagecon) — Lisboa</div>
+            <div class="empresa">LEO Pharma (via Phagecon) — Lisbon</div>
             <div class="periodo">05/2020 – 04/2022</div>
             <div class="detalhe">
-              Operações de qualidade e compliance na distribuição farmacêutica;
-              governação de fornecedores/laboratórios e KPIs de vendors.
+              Quality operations and compliance in pharmaceutical distribution;
+              governance of suppliers/laboratories and vendor KPIs.
             </div>
           </div>
           <div class="cv-exp">
             <div class="cargo">Head of Quality Assurance Department</div>
-            <div class="empresa">Phagecon — Lisboa</div>
+            <div class="empresa">Phagecon — Lisbon</div>
             <div class="periodo">03/2020 – 03/2022</div>
             <div class="detalhe">
-              Gestão de carteira multi-cliente, standardização de processos, dashboards/reporting,
-              formação e mentoria de equipas.
+              Multi-client portfolio management, process standardization, dashboards/reporting,
+              team training and mentoring.
             </div>
           </div>
           <div class="cv-exp">
             <div class="cargo">Quality Assurance Specialist</div>
-            <div class="empresa">Novartis — Lisboa</div>
+            <div class="empresa">Novartis — Lisbon</div>
             <div class="periodo">01/2017 – 03/2020</div>
             <div class="detalhe">
-              Projetos cross-funcionais em operações hospitalares, coordenação de serviço
-              e gestão de stakeholders.
+              Cross-functional projects in hospital operations, service coordination
+              and stakeholder management.
             </div>
           </div>
         </div>
@@ -585,7 +585,7 @@
 
       <!-- Competências -->
       <div class="cartao cv-seccao">
-        <h3>🧩 Competências</h3>
+        <h3>🧩 Skills</h3>
         <div class="cv-competencias">
           <span class="badge">Business Development &amp; Strategy</span>
           <span class="badge">Operations &amp; Site Management</span>
@@ -607,22 +607,22 @@
       <div class="grelha duas">
         <!-- Educação -->
         <div class="cartao cv-seccao" style="margin-bottom:0;">
-          <h3>🎓 Educação</h3>
+          <h3>🎓 Education</h3>
           <ul class="cv-lista">
             <li>
               <span class="titulo">General Management Program</span>
               <span class="sub">Católica Lisbon School of Business and Economics · 2025</span>
             </li>
             <li>
-              <span class="titulo">Mestrado em Ciências Farmacêuticas</span>
-              <span class="sub">Universidade de Coimbra · 2008–2015</span>
+              <span class="titulo">MSc in Pharmaceutical Sciences</span>
+              <span class="sub">University of Coimbra · 2008–2015</span>
             </li>
           </ul>
         </div>
 
         <!-- Certificações -->
         <div class="cartao cv-seccao" style="margin-bottom:0;">
-          <h3>📜 Certificações</h3>
+          <h3>📜 Certifications</h3>
           <ul class="cv-lista">
             <li>
               <span class="titulo">Global Pharma 3 – Executive Course</span>
@@ -647,22 +647,22 @@
       <div class="grelha duas" style="margin-top:18px;">
         <!-- Línguas -->
         <div class="cartao cv-seccao" style="margin-bottom:0;">
-          <h3>🌍 Línguas</h3>
+          <h3>🌍 Languages</h3>
           <div class="cv-linguas">
-            <span class="badge">Inglês — Avançado</span>
-            <span class="badge">Português — Avançado</span>
-            <span class="badge">Espanhol — Avançado</span>
+            <span class="badge">English — Advanced</span>
+            <span class="badge">Portuguese — Advanced</span>
+            <span class="badge">Spanish — Advanced</span>
           </div>
         </div>
 
         <!-- Interesses -->
         <div class="cartao cv-seccao" style="margin-bottom:0;">
-          <h3>✨ Interesses</h3>
+          <h3>✨ Interests</h3>
           <div class="cv-linguas">
             <span class="badge">Padel</span>
             <span class="badge">Bouldering</span>
-            <span class="badge">Viagens</span>
-            <span class="badge">Fotografia</span>
+            <span class="badge">Travel</span>
+            <span class="badge">Photography</span>
           </div>
         </div>
       </div>
@@ -671,7 +671,7 @@
   </main>
 
   <footer>
-    Feito com ♥ por Alexandre Canavarro · <strong>canitas</strong> · ficheiro único, edita à vontade.
+    Made with ♥ by Alexandre Canavarro · <strong>canitas</strong> · single file, edit freely.
   </footer>
 
   <script>
@@ -684,7 +684,7 @@
   /* ---------- 0. Data de hoje no cabeçalho ---------- */
   const hoje = new Date();
   document.getElementById('data-hoje').textContent =
-    hoje.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    hoje.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   /* ---------- 1. Tema claro / escuro ---------- */
   const btnTema = document.getElementById('btn-tema');
@@ -754,11 +754,11 @@
         inputPassword.value = '';
         aplicarEstadoPessoal();
       } else {
-        erroPessoal.textContent = '❌ Palavra-passe incorreta. Tenta novamente.';
+        erroPessoal.textContent = '❌ Incorrect password. Try again.';
         inputPassword.select();
       }
     } catch (err) {
-      erroPessoal.textContent = 'Não foi possível validar (Web Crypto indisponível).';
+      erroPessoal.textContent = 'Could not validate (Web Crypto unavailable).';
     }
   });
 
@@ -766,15 +766,15 @@
      3. CONTEÚDOS  (edita este array para adicionar os teus)
   ============================================================ */
   let CONTEUDOS = [
-    { titulo: 'Como organizo a minha semana', tipo: 'Artigo',  desc: 'Sistema simples de blocos de tempo e revisão semanal.', estado: 'publicado', data: '2026-06-28' },
-    { titulo: 'Setup de secretária 2026',     tipo: 'Vídeo',   desc: 'Tour pelo equipamento e apps que uso no dia a dia.',   estado: 'publicado', data: '2026-06-15' },
-    { titulo: 'App de finanças pessoais',      tipo: 'Projeto', desc: 'Protótipo para controlar despesas mensais.',           estado: 'rascunho',  data: '2026-07-02' },
-    { titulo: 'Guia de produtividade',         tipo: 'Artigo',  desc: 'Rascunho sobre foco profundo e gestão de energia.',    estado: 'rascunho',  data: '2026-07-05' },
-    { titulo: 'Newsletter mensal',             tipo: 'Ideia',   desc: 'Curadoria de links e reflexões enviada todo o mês.',   estado: 'ideia',     data: '2026-07-01' },
-    { titulo: 'Mini-curso de Notion',          tipo: 'Ideia',   desc: 'Série curta a ensinar bases de dados no Notion.',      estado: 'ideia',     data: '2026-06-20' }
+    { titulo: 'How I organize my week',    tipo: 'Article', desc: 'A simple time-blocking system and weekly review.',      estado: 'publicado', data: '2026-06-28' },
+    { titulo: 'Desk setup 2026',           tipo: 'Video',   desc: 'A tour of the gear and apps I use day to day.',         estado: 'publicado', data: '2026-06-15' },
+    { titulo: 'Personal finance app',      tipo: 'Project', desc: 'Prototype to track monthly expenses.',                  estado: 'rascunho',  data: '2026-07-02' },
+    { titulo: 'Productivity guide',        tipo: 'Article', desc: 'Draft on deep focus and energy management.',            estado: 'rascunho',  data: '2026-07-05' },
+    { titulo: 'Monthly newsletter',        tipo: 'Idea',    desc: 'A curation of links and reflections sent every month.', estado: 'ideia',     data: '2026-07-01' },
+    { titulo: 'Notion mini-course',        tipo: 'Idea',    desc: 'A short series teaching databases in Notion.',          estado: 'ideia',     data: '2026-06-20' }
   ];
 
-  const nomesEstado = { publicado: 'Publicado', rascunho: 'Rascunho', ideia: 'Ideia' };
+  const nomesEstado = { publicado: 'Published', rascunho: 'Draft', ideia: 'Idea' };
   const lista = document.getElementById('lista-conteudos');
   let filtroAtual = 'todos';
 
@@ -792,11 +792,11 @@
           <span>${formatarData(c.data)}</span>
         </div>
       </div>
-    `).join('') || '<p style="color:var(--cor-texto-suave)">Sem conteúdos neste filtro.</p>';
+    `).join('') || '<p style="color:var(--cor-texto-suave)">No content in this filter.</p>';
     document.getElementById('resumo-conteudos').textContent = CONTEUDOS.length;
   }
   function formatarData(iso) {
-    try { return new Date(iso).toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' }); }
+    try { return new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }); }
     catch (e) { return iso; }
   }
 
@@ -819,7 +819,7 @@
     const titulo = document.getElementById('nc-titulo').value.trim();
     const tipo = document.getElementById('nc-tipo').value.trim() || 'Ideia';
     const desc = document.getElementById('nc-desc').value.trim();
-    if (!titulo) { alert('Dá um título ao conteúdo.'); return; }
+    if (!titulo) { alert('Give the content a title.'); return; }
     CONTEUDOS.unshift({ titulo, tipo, desc, estado: 'ideia', data: new Date().toISOString().slice(0, 10) });
     document.getElementById('nc-titulo').value = '';
     document.getElementById('nc-tipo').value = '';
@@ -833,14 +833,14 @@
   ============================================================ */
   const TAREFAS = {
     pessoal: [
-      { texto: 'Marcar consulta médica', feito: false },
-      { texto: 'Passeio de 30 min',       feito: true },
-      { texto: 'Ler 20 páginas',          feito: false }
+      { texto: 'Book doctor appointment', feito: false },
+      { texto: '30 min walk',             feito: true },
+      { texto: 'Read 20 pages',           feito: false }
     ],
     profissional: [
-      { texto: 'Enviar proposta ao cliente',   feito: false },
-      { texto: 'Rever design da landing page',  feito: false },
-      { texto: 'Responder a emails pendentes',  feito: true }
+      { texto: 'Send proposal to client',      feito: false },
+      { texto: 'Review landing page design',   feito: false },
+      { texto: 'Reply to pending emails',      feito: true }
     ]
   };
   // Tenta recuperar do localStorage
@@ -865,7 +865,7 @@
         <span>${escapar(t.texto)}</span>
         <button class="apagar" data-lista="${qual}" data-i="${i}" title="Apagar">✕</button>
       </li>
-    `).join('') || '<li style="color:var(--cor-texto-suave)">Sem tarefas. 🎉</li>';
+    `).join('') || '<li style="color:var(--cor-texto-suave)">No tasks. 🎉</li>';
   }
   // Delegação de eventos: marcar e apagar
   document.querySelectorAll('#todo-pessoal, #todo-profissional').forEach(ul => {
@@ -903,7 +903,7 @@
       temporizador = setTimeout(() => {
         try { localStorage.setItem(chave, ta.value); } catch (e) {}
         const aviso = document.querySelector('[data-guardada="' + ta.dataset.nota + '"]');
-        aviso.textContent = '✓ Guardado';
+        aviso.textContent = '✓ Saved';
         setTimeout(() => aviso.textContent = '', 1500);
       }, 400);
     });
@@ -916,8 +916,8 @@
   let graficos = {}; // guarda instâncias para poder redesenhar
 
   // Dados de exemplo — substitui pelos teus
-  const dadosLinha  = { labels: ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'], passos: [6200,7100,8300,5400,9100,10200,8240], sono: [6.5,7.2,7.8,6.1,7.0,8.1,7.1] };
-  const dadosBarras = { labels: ['Fev','Mar','Abr','Mai','Jun','Jul'], receita: [3200,3800,3600,4100,4400,4850] };
+  const dadosLinha  = { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], passos: [6200,7100,8300,5400,9100,10200,8240], sono: [6.5,7.2,7.8,6.1,7.0,8.1,7.1] };
+  const dadosBarras = { labels: ['Feb','Mar','Apr','May','Jun','Jul'], receita: [3200,3800,3600,4100,4400,4850] };
 
   function cor(nome) { return getComputedStyle(document.documentElement).getPropertyValue(nome).trim(); }
 
@@ -938,8 +938,8 @@
     if (c1) graficos.c1 = new Chart(c1, {
       type: 'line',
       data: { labels: dadosLinha.labels, datasets: [
-        { label: 'Passos', data: dadosLinha.passos, borderColor: primaria, backgroundColor: primaria + '22', tension: .35, fill: true, yAxisID: 'y' },
-        { label: 'Sono (h)', data: dadosLinha.sono, borderColor: secundaria, backgroundColor: 'transparent', tension: .35, yAxisID: 'y1' }
+        { label: 'Steps', data: dadosLinha.passos, borderColor: primaria, backgroundColor: primaria + '22', tension: .35, fill: true, yAxisID: 'y' },
+        { label: 'Sleep (h)', data: dadosLinha.sono, borderColor: secundaria, backgroundColor: 'transparent', tension: .35, yAxisID: 'y1' }
       ]},
       options: { responsive: true, maintainAspectRatio: false,
         scales: { y: { ...gridOpc, position: 'left' }, y1: { ...gridOpc, position: 'right', grid: { drawOnChartArea: false } }, x: gridOpc },
@@ -950,7 +950,7 @@
     const c2 = document.getElementById('grafico-pessoal-donut');
     if (c2) graficos.c2 = new Chart(c2, {
       type: 'doughnut',
-      data: { labels: ['Trabalho','Sono','Lazer','Exercício','Outros'],
+      data: { labels: ['Work','Sleep','Leisure','Exercise','Other'],
         datasets: [{ data: [8,7,4,1,4], backgroundColor: [primaria, secundaria, aviso, perigo, borda], borderWidth: 0 }] },
       options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
     });
@@ -959,7 +959,7 @@
     const c3 = document.getElementById('grafico-prof-barras');
     if (c3) graficos.c3 = new Chart(c3, {
       type: 'bar',
-      data: { labels: dadosBarras.labels, datasets: [{ label: 'Receita (€)', data: dadosBarras.receita, backgroundColor: primaria, borderRadius: 8 }] },
+      data: { labels: dadosBarras.labels, datasets: [{ label: 'Revenue (€)', data: dadosBarras.receita, backgroundColor: primaria, borderRadius: 8 }] },
       options: { responsive: true, maintainAspectRatio: false, scales: { y: gridOpc, x: gridOpc }, plugins: { legend: { display: false } } }
     });
 
@@ -967,7 +967,7 @@
     const c4 = document.getElementById('grafico-prof-donut');
     if (c4) graficos.c4 = new Chart(c4, {
       type: 'doughnut',
-      data: { labels: ['Concluídos','Em curso','Bloqueados'],
+      data: { labels: ['Completed','In progress','Blocked'],
         datasets: [{ data: [9,6,2], backgroundColor: [secundaria, primaria, perigo], borderWidth: 0 }] },
       options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
     });
