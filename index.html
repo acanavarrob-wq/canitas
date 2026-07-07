@@ -216,6 +216,88 @@
 
     footer { text-align: center; color: var(--cor-texto-suave); font-size: .85rem; padding: 30px 24px 40px; }
 
+    /* ====== 9. ECRÃ DE BLOQUEIO (zona pessoal) ====== */
+    .bloqueio {
+      max-width: 440px; margin: 40px auto; text-align: center;
+      background: var(--cor-superficie); border: 1px solid var(--cor-borda);
+      border-radius: var(--raio); padding: 36px 28px; box-shadow: var(--sombra);
+    }
+    .bloqueio .cadeado {
+      width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 18px;
+      display: grid; place-items: center; font-size: 1.8rem;
+      background: var(--cor-primaria-suave); color: var(--cor-primaria);
+    }
+    .bloqueio h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .bloqueio p { color: var(--cor-texto-suave); font-size: .92rem; margin-bottom: 18px; }
+    .bloqueio-form { display: flex; gap: 8px; margin-bottom: 12px; }
+    .bloqueio-erro { color: var(--cor-perigo); font-size: .88rem; font-weight: 600; min-height: 1.2em; margin-bottom: 8px; }
+    .bloqueio-aviso {
+      font-size: .78rem; color: var(--cor-texto-suave); background: var(--cor-superficie-2);
+      border-radius: 10px; padding: 10px 12px; line-height: 1.4;
+    }
+    input[type="password"] {
+      width: 100%; font: inherit; color: var(--cor-texto);
+      background: var(--cor-superficie-2); border: 1px solid var(--cor-borda);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    input[type="password"]:focus { outline: 2px solid var(--cor-primaria); border-color: transparent; }
+
+    /* ====== 10. PÁGINA DE CV ====== */
+    .cv-cabecalho {
+      background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+      color: #fff; border-radius: var(--raio); padding: 32px; box-shadow: var(--sombra); margin-bottom: 20px;
+    }
+    .cv-cabecalho h2 { font-size: 2rem; margin-bottom: 4px; letter-spacing: -.5px; }
+    .cv-local { opacity: .92; font-weight: 600; margin-bottom: 10px; }
+    .cv-headline { font-size: 1.05rem; opacity: .96; max-width: 720px; margin-bottom: 16px; }
+    .cv-contactos { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cv-contactos a, .cv-contactos span {
+      background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px; padding: 7px 14px; font-size: .85rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; backdrop-filter: blur(4px);
+    }
+    .cv-contactos a:hover { background: rgba(255,255,255,.28); }
+
+    .cv-seccao { margin-bottom: 22px; }
+    .cv-seccao > h3 {
+      font-size: 1.15rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--cor-borda);
+    }
+    .cv-resumo { color: var(--cor-texto); line-height: 1.65; }
+
+    /* Timeline de experiência */
+    .cv-timeline { display: flex; flex-direction: column; gap: 4px; }
+    .cv-exp {
+      position: relative; padding: 0 0 18px 26px; border-left: 2px solid var(--cor-borda);
+    }
+    .cv-exp:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .cv-exp::before {
+      content: ''; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--cor-primaria); border: 2px solid var(--cor-superficie);
+    }
+    .cv-exp .cargo { font-size: 1.02rem; font-weight: 700; }
+    .cv-exp .empresa { color: var(--cor-primaria); font-weight: 600; font-size: .95rem; }
+    .cv-exp .periodo { color: var(--cor-texto-suave); font-size: .82rem; margin: 2px 0 6px; }
+    .cv-exp .detalhe { color: var(--cor-texto-suave); font-size: .9rem; line-height: 1.55; }
+
+    /* Grelha de competências */
+    .cv-competencias { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cv-competencias .badge {
+      background: var(--cor-primaria-suave); color: var(--cor-primaria);
+      border-radius: 999px; padding: 7px 14px; font-size: .85rem; font-weight: 600;
+    }
+
+    /* Educação / Certificações / Línguas */
+    .cv-lista { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .cv-lista li { display: flex; flex-direction: column; }
+    .cv-lista .titulo { font-weight: 700; font-size: .97rem; }
+    .cv-lista .sub { color: var(--cor-texto-suave); font-size: .85rem; }
+    .cv-linguas { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cv-linguas .badge {
+      background: var(--cor-superficie-2); color: var(--cor-texto); border: 1px solid var(--cor-borda);
+      border-radius: 999px; padding: 7px 14px; font-size: .85rem; font-weight: 600;
+    }
+
     /* Responsivo */
     @media (max-width: 600px) {
       .logo { font-size: 1.25rem; }
@@ -244,7 +326,7 @@
     <button class="tab-btn ativo" data-alvo="inicio">🏠 Início</button>
     <button class="tab-btn" data-alvo="conteudos">📚 Conteúdos</button>
     <button class="tab-btn" data-alvo="pessoal">🌱 Dashboard Pessoal</button>
-    <button class="tab-btn" data-alvo="profissional">💼 Dashboard Profissional</button>
+    <button class="tab-btn" data-alvo="profissional">💼 Profissional / CV</button>
   </nav>
 
   <main>
@@ -259,7 +341,7 @@
         <div class="atalhos">
           <button class="atalho" data-ir="conteudos">➕ Novo conteúdo</button>
           <button class="atalho" data-ir="pessoal">🌱 Ver painel pessoal</button>
-          <button class="atalho" data-ir="profissional">💼 Ver painel profissional</button>
+          <button class="atalho" data-ir="profissional">💼 Ver o meu CV</button>
         </div>
       </div>
 
@@ -350,6 +432,25 @@
          PAINEL: DASHBOARD PESSOAL
     ============================================================ -->
     <section class="painel" id="pessoal">
+
+      <!-- Ecrã de bloqueio: aparece se a zona não estiver desbloqueada -->
+      <div class="bloqueio" id="pessoal-bloqueio">
+        <div class="cadeado">🔒</div>
+        <h2>Zona pessoal privada</h2>
+        <p>Introduz a palavra-passe para veres o teu dashboard pessoal.</p>
+        <form class="bloqueio-form" id="form-desbloqueio">
+          <input type="password" id="pessoal-password" placeholder="Palavra-passe" autocomplete="current-password" />
+          <button class="btn" type="submit">Desbloquear</button>
+        </form>
+        <div class="bloqueio-erro" id="pessoal-erro"></div>
+        <div class="bloqueio-aviso">
+          ⚠️ Proteção ligeira: este é um site estático, por isso a validação acontece no browser
+          (só é guardado o hash SHA-256 da palavra-passe, nunca o texto). Não uses aqui segredos importantes.
+        </div>
+      </div>
+
+      <!-- Conteúdo real: só é revelado após desbloqueio -->
+      <div id="pessoal-conteudo" style="display:none;">
       <h2 class="secao-titulo">Dashboard Pessoal 🌱</h2>
       <p class="secao-sub">Hábitos, bem-estar e objetivos pessoais. Dados de exemplo — substitui pelos teus.</p>
 
@@ -388,46 +489,181 @@
           <div class="nota-guardada" data-guardada="pessoal"></div>
         </div>
       </div>
+      </div><!-- /#pessoal-conteudo -->
     </section>
 
     <!-- ============================================================
          PAINEL: DASHBOARD PROFISSIONAL
     ============================================================ -->
     <section class="painel" id="profissional">
-      <h2 class="secao-titulo">Dashboard Profissional 💼</h2>
-      <p class="secao-sub">Projetos, produtividade e resultados. Dados de exemplo — substitui pelos teus.</p>
 
-      <div class="grelha kpis" style="margin-bottom:18px;">
-        <div class="cartao kpi"><div class="icone-kpi">💰</div><div class="rotulo">Receita (mês)</div><div class="valor">4 850 €</div><span class="variacao sobe">▲ 18%</span></div>
-        <div class="cartao kpi"><div class="icone-kpi">📊</div><div class="rotulo">Projetos ativos</div><div class="valor">6</div><span class="variacao sobe">▲ 2 novos</span></div>
-        <div class="cartao kpi"><div class="icone-kpi">⏱️</div><div class="rotulo">Horas faturáveis</div><div class="valor">128 h</div><span class="variacao desce">▼ 6% vs. meta</span></div>
-        <div class="cartao kpi"><div class="icone-kpi">😊</div><div class="rotulo">Satisfação clientes</div><div class="valor">4,7/5</div><span class="variacao sobe">▲ 0,2</span></div>
+      <!-- Cabeçalho do CV -->
+      <div class="cv-cabecalho">
+        <h2>Alexandre Canavarro</h2>
+        <div class="cv-local">📍 Lisboa, Portugal</div>
+        <p class="cv-headline">Operations &amp; Quality Leader | Service Delivery · Compliance · People Management</p>
+        <div class="cv-contactos">
+          <a href="mailto:acanavarrob@gmail.com">✉️ acanavarrob@gmail.com</a>
+          <a href="tel:+351968810021">📞 +351 968 810 021</a>
+          <a href="https://linkedin.com/in/acanavarrob/" target="_blank" rel="noopener">in linkedin.com/in/acanavarrob</a>
+        </div>
       </div>
 
-      <div class="grelha duas" style="margin-bottom:18px;">
-        <div class="cartao">
-          <h3>💹 Receita mensal</h3>
-          <div class="grafico-caixa"><canvas id="grafico-prof-barras"></canvas></div>
+      <!-- Resumo -->
+      <div class="cartao cv-seccao">
+        <h3>👤 Resumo</h3>
+        <p class="cv-resumo">
+          Líder sénior de operações e qualidade com mais de 8 anos a gerir operações complexas
+          orientadas por KPIs em ambientes regulados e de serviço (indústria farmacêutica).
+          Experiência em liderança operacional, gestão de pessoas, coordenação com sedes
+          internacionais, criação de processos escaláveis, gestão da mudança, compliance
+          regulatória e melhoria contínua.
+        </p>
+      </div>
+
+      <!-- Experiência -->
+      <div class="cartao cv-seccao">
+        <h3>💼 Experiência</h3>
+        <div class="cv-timeline">
+          <div class="cv-exp">
+            <div class="cargo">Project Manager &amp; Quality — Consultor Independente (Freelance)</div>
+            <div class="empresa">Lisboa</div>
+            <div class="periodo">04/2025 – Presente</div>
+            <div class="detalhe">
+              Apoio operacional e estratégico em logística, saúde e alimentar.
+              DHL Supply Chain (Ago–Dez 2025): transporte/armazenagem GDP, preparação para auditorias.
+              Foodiverse (Jul–Ago 2025): revisão de rotulagem/claims de segurança alimentar.
+            </div>
+          </div>
+          <div class="cv-exp">
+            <div class="cargo">Commercial Quality Manager, Iberia</div>
+            <div class="empresa">Cooper Consumer Health — Lisboa</div>
+            <div class="periodo">06/2024 – 12/2024</div>
+            <div class="detalhe">
+              Operações de qualidade na Ibéria (PT &amp; ES), compliance GDP, alinhamento
+              qualidade ↔ objetivos comerciais, projetos de melhoria contínua e monitorização de KPIs.
+            </div>
+          </div>
+          <div class="cv-exp">
+            <div class="cargo">QA Manager | GDP Responsible Person</div>
+            <div class="empresa">Takeda — Lisboa</div>
+            <div class="periodo">04/2022 – 03/2024</div>
+            <div class="detalhe">
+              Compliance GDP, melhoria de processos de supply chain, coordenação operacional em
+              oncologia/specialty care, ponto de escalonamento, liderança de equipas cross-funcionais e formação.
+            </div>
+          </div>
+          <div class="cv-exp">
+            <div class="cargo">QA Manager | GDP Responsible Person</div>
+            <div class="empresa">LEO Pharma (via Phagecon) — Lisboa</div>
+            <div class="periodo">05/2020 – 04/2022</div>
+            <div class="detalhe">
+              Operações de qualidade e compliance na distribuição farmacêutica;
+              governação de fornecedores/laboratórios e KPIs de vendors.
+            </div>
+          </div>
+          <div class="cv-exp">
+            <div class="cargo">Head of Quality Assurance Department</div>
+            <div class="empresa">Phagecon — Lisboa</div>
+            <div class="periodo">03/2020 – 03/2022</div>
+            <div class="detalhe">
+              Gestão de carteira multi-cliente, standardização de processos, dashboards/reporting,
+              formação e mentoria de equipas.
+            </div>
+          </div>
+          <div class="cv-exp">
+            <div class="cargo">Quality Assurance Specialist</div>
+            <div class="empresa">Novartis — Lisboa</div>
+            <div class="periodo">01/2017 – 03/2020</div>
+            <div class="detalhe">
+              Projetos cross-funcionais em operações hospitalares, coordenação de serviço
+              e gestão de stakeholders.
+            </div>
+          </div>
         </div>
-        <div class="cartao">
-          <h3>🧩 Estado dos projetos</h3>
-          <div class="grafico-caixa"><canvas id="grafico-prof-donut"></canvas></div>
+      </div>
+
+      <!-- Competências -->
+      <div class="cartao cv-seccao">
+        <h3>🧩 Competências</h3>
+        <div class="cv-competencias">
+          <span class="badge">Business Development &amp; Strategy</span>
+          <span class="badge">Operations &amp; Site Management</span>
+          <span class="badge">Service Delivery &amp; Performance Management</span>
+          <span class="badge">Supply Chain &amp; Logistics</span>
+          <span class="badge">Regulatory &amp; Quality Compliance (GDP, GMP, ISO 9001)</span>
+          <span class="badge">People Management</span>
+          <span class="badge">KPI Monitoring &amp; Reporting</span>
+          <span class="badge">Cross-functional &amp; International Collaboration</span>
+          <span class="badge">Vendor &amp; Stakeholder Management</span>
+          <span class="badge">Process Optimization &amp; Continuous Improvement</span>
+          <span class="badge">Risk Management</span>
+          <span class="badge">Project Management</span>
+          <span class="badge">Data Analysis</span>
+          <span class="badge">Escalation Handling</span>
         </div>
       </div>
 
       <div class="grelha duas">
-        <div class="cartao">
-          <h3>✅ Tarefas profissionais</h3>
-          <ul class="todo-lista" id="todo-profissional"></ul>
-          <form class="todo-form" data-lista="profissional">
-            <input type="text" placeholder="Nova tarefa profissional..." />
-            <button class="btn" type="submit">Adicionar</button>
-          </form>
+        <!-- Educação -->
+        <div class="cartao cv-seccao" style="margin-bottom:0;">
+          <h3>🎓 Educação</h3>
+          <ul class="cv-lista">
+            <li>
+              <span class="titulo">General Management Program</span>
+              <span class="sub">Católica Lisbon School of Business and Economics · 2025</span>
+            </li>
+            <li>
+              <span class="titulo">Mestrado em Ciências Farmacêuticas</span>
+              <span class="sub">Universidade de Coimbra · 2008–2015</span>
+            </li>
+          </ul>
         </div>
-        <div class="cartao">
-          <h3>📝 Notas de trabalho</h3>
-          <textarea class="notas" data-nota="profissional" placeholder="Reuniões, ideias de projeto, follow-ups..."></textarea>
-          <div class="nota-guardada" data-guardada="profissional"></div>
+
+        <!-- Certificações -->
+        <div class="cartao cv-seccao" style="margin-bottom:0;">
+          <h3>📜 Certificações</h3>
+          <ul class="cv-lista">
+            <li>
+              <span class="titulo">Global Pharma 3 – Executive Course</span>
+              <span class="sub">Católica Medical School &amp; Hospital da Luz · 2025</span>
+            </li>
+            <li>
+              <span class="titulo">PMP</span>
+              <span class="sub">Project Management Institute · 2024</span>
+            </li>
+            <li>
+              <span class="titulo">Economics &amp; Real World Evidence</span>
+              <span class="sub">Invictus Science · 2023</span>
+            </li>
+            <li>
+              <span class="titulo">ISO 9001:2015 Auditor</span>
+              <span class="sub">APCER · 2021</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grelha duas" style="margin-top:18px;">
+        <!-- Línguas -->
+        <div class="cartao cv-seccao" style="margin-bottom:0;">
+          <h3>🌍 Línguas</h3>
+          <div class="cv-linguas">
+            <span class="badge">Inglês — Avançado</span>
+            <span class="badge">Português — Avançado</span>
+            <span class="badge">Espanhol — Avançado</span>
+          </div>
+        </div>
+
+        <!-- Interesses -->
+        <div class="cartao cv-seccao" style="margin-bottom:0;">
+          <h3>✨ Interesses</h3>
+          <div class="cv-linguas">
+            <span class="badge">Padel</span>
+            <span class="badge">Bouldering</span>
+            <span class="badge">Viagens</span>
+            <span class="badge">Fotografia</span>
+          </div>
         </div>
       </div>
     </section>
@@ -475,10 +711,56 @@
     paineis.forEach(p => p.classList.toggle('ativo', p.id === alvo));
     window.scrollTo({ top: 0, behavior: 'smooth' });
     desenharGraficos(); // os gráficos só desenham bem com o painel visível
+    if (alvo === 'pessoal') aplicarEstadoPessoal(); // mostra bloqueio ou conteúdo
   }
   botoes.forEach(b => b.addEventListener('click', () => mostrarPainel(b.dataset.alvo)));
   // Atalhos do Início
   document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', () => mostrarPainel(a.dataset.ir)));
+
+  /* ============================================================
+     2b. ZONA PESSOAL PRIVADA (proteção ligeira por palavra-passe)
+     Só é guardado o hash SHA-256 da palavra-passe, nunca o texto.
+     Para mudar a palavra-passe: calcula o SHA-256 da nova e
+     substitui a constante HASH_PESSOAL abaixo.
+  ============================================================ */
+  const HASH_PESSOAL = '77f7fa3a0ef376092f05e3c8123c6ddaf054a4a77c5b1e6ac31503bf62fe8d9f';
+  const blocoPessoal    = document.getElementById('pessoal-bloqueio');
+  const conteudoPessoal = document.getElementById('pessoal-conteudo');
+  const formDesbloqueio = document.getElementById('form-desbloqueio');
+  const inputPassword   = document.getElementById('pessoal-password');
+  const erroPessoal     = document.getElementById('pessoal-erro');
+
+  async function sha256(texto) {
+    const dados = new TextEncoder().encode(texto);
+    const buffer = await crypto.subtle.digest('SHA-256', dados);
+    return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function pessoalDesbloqueado() {
+    try { return sessionStorage.getItem('canitas-pessoal-ok') === '1'; } catch (e) { return false; }
+  }
+  function aplicarEstadoPessoal() {
+    const ok = pessoalDesbloqueado();
+    blocoPessoal.style.display    = ok ? 'none'  : 'block';
+    conteudoPessoal.style.display = ok ? 'block' : 'none';
+    if (ok) { erroPessoal.textContent = ''; desenharGraficos(); }
+  }
+  formDesbloqueio.addEventListener('submit', async e => {
+    e.preventDefault();
+    erroPessoal.textContent = '';
+    try {
+      const h = await sha256(inputPassword.value);
+      if (h === HASH_PESSOAL) {
+        try { sessionStorage.setItem('canitas-pessoal-ok', '1'); } catch (e) {}
+        inputPassword.value = '';
+        aplicarEstadoPessoal();
+      } else {
+        erroPessoal.textContent = '❌ Palavra-passe incorreta. Tenta novamente.';
+        inputPassword.select();
+      }
+    } catch (err) {
+      erroPessoal.textContent = 'Não foi possível validar (Web Crypto indisponível).';
+    }
+  });
 
   /* ============================================================
      3. CONTEÚDOS  (edita este array para adicionar os teus)
@@ -572,7 +854,7 @@
     atualizarResumoTarefas();
   }
   function atualizarResumoTarefas() {
-    const porFazer = [...TAREFAS.pessoal, ...TAREFAS.profissional].filter(t => !t.feito).length;
+    const porFazer = TAREFAS.pessoal.filter(t => !t.feito).length;
     document.getElementById('resumo-tarefas').textContent = porFazer;
   }
   function renderTarefas(qual) {
@@ -700,8 +982,8 @@
   /* ---------- Arranque ---------- */
   renderConteudos();
   renderTarefas('pessoal');
-  renderTarefas('profissional');
   atualizarResumoTarefas();
+  aplicarEstadoPessoal(); // garante que a zona pessoal arranca bloqueada (ou desbloqueada nesta sessão)
   desenharGraficos();
   </script>
 </body>
